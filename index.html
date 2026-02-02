@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>El camino del filósofo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e0e0, #f9f9f9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .game {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 12px;
+      width: 520px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .level {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #444;
+    }
+    .text {
+      font-size: 14px;
+      margin-bottom: 15px;
+      background: #f3f3f3;
+      padding: 12px;
+      border-left: 4px solid #666;
+    }
+    .question {
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #e0e0e0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #d0d0d0;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <h1>El camino del filósofo</h1>
+    <div class="level" id="level"></div>
+
+    <div class="text" id="text"></div>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const levels = [
+      {
+        level: "Nivel 1 – Comprensión literal",
+        text: "Según Platón, ni los dioses ni los ignorantes filosofan.",
+        question: "¿Por qué los ignorantes no filosofan?",
+        answers: [
+          { text: "Porque no tienen acceso al conocimiento", correct: false },
+          { text: "Porque creen saber lo suficiente", correct: true },
+          { text: "Porque los dioses se los impiden", correct: false }
+        ]
+      },
+      {
+        level: "Nivel 2 – Interpretación",
+        text: "El filósofo se encuentra entre la sabiduría completa y la ignorancia total.",
+        question: "¿Qué característica define mejor al filósofo?",
+        answers: [
+          { text: "Posee la verdad absoluta", correct: false },
+          { text: "Reconoce su falta de saber y desea conocer", correct: true },
+          { text: "Rechaza el conocimiento", correct: false }
+        ]
+      },
+      {
+        level: "Nivel 3 – Análisis conceptual",
+        text: "Diotima describe el filosofar como una búsqueda.",
+        question: "¿Qué implica esta idea de búsqueda?",
+        answers: [
+          { text: "Que la filosofía es un saber terminado", correct: false },
+          { text: "Que el conocimiento es dinámico y nunca definitivo", correct: true },
+          { text: "Que solo algunos pueden filosofar", correct: false }
+        ]
+      },
+      {
+        level: "Nivel 4 – Pensamiento crítico",
+        text: "La ignorancia, para Platón, es peligrosa cuando no se reconoce.",
+        question: "¿Qué problema genera la ignorancia que se cree sabia?",
+        answers: [
+          { text: "Impide el deseo de aprender", correct: true },
+          { text: "Produce demasiadas preguntas", correct: false },
+          { text: "Genera sabiduría espontánea", correct: false }
+        ]
+      },
+      {
+        level: "Nivel 5 – Reflexión personal",
+        text: "Filosofar es aceptar estar en camino.",
+        question: "¿Con cuál de estas actitudes se identifica más el filósofo platónico?",
+        answers: [
+          { text: "'Ya sé todo lo que necesito'", correct: false },
+          { text: "'No sé nada y no me interesa saber'", correct: false },
+          { text: "'Sé que no sé del todo y quiero aprender'", correct: true }
+        ]
+      }
+    ];
+
+    let currentLevel = 0;
+
+    function loadLevel() {
+      const lvl = levels[currentLevel];
+      document.getElementById("level").textContent = lvl.level;
+      document.getElementById("text").textContent = lvl.text;
+      document.getElementById("question").textContent = lvl.question;
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      document.getElementById("result").textContent = "";
+
+      lvl.answers.forEach(a => {
+        const btn = document.createElement("button");
+        btn.textContent = a.text;
+        btn.onclick = () => checkAnswer(a.correct);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(correct) {
+      const result = document.getElementById("result");
+      if (correct) {
+        result.style.color = "green";
+        result.textContent = "✔ Correcto. Avanzás en el camino del filósofo.";
+        setTimeout(() => {
+          currentLevel++;
+          if (currentLevel < levels.length) {
+            loadLevel();
+          } else {
+            document.querySelector('.game').innerHTML = "<h1>🎓 ¡Has completado el camino del filósofo!</h1><p style='text-align:center;'>Filosofar es no dejar de preguntar.</p>";
+          }
+        }, 1200);
+      } else {
+        result.style.color = "red";
+        result.textContent = "✘ Incorrecto. Detenerse a pensar también es filosofar.";
+      }
+    }
+
+    loadLevel();
+  </script>
+</body>
+</html>
